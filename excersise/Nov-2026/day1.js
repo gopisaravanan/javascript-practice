@@ -69,3 +69,27 @@ const removeDuplicates = (arr) => {
 };
 
 console.log(removeDuplicates(arr));
+
+// 5. Flatten an Array
+
+const flattenArray = (arr) => {
+    const result = [];
+
+    for(let item of arr){
+        if(Array.isArray(item)){
+            result.push(...flattenArray(item))
+        }else{
+            result.push(item)
+        }
+    }
+    return result;
+}
+
+const array = [1, [2, [3, [4]], 5]];
+
+console.log(flattenArray(array));
+// [1, 2, 3, 4, 5]
+
+
+// console.log(array.flat());
+// console.log(array.flat(Infinity));
