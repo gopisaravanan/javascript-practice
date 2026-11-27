@@ -12,3 +12,23 @@ const reverseStr = (str) => {
 }
 
 console.log(reverseStr(str))
+
+// 2.Check Palindrome
+
+const reverseStr = (string) => {
+    let text = '';
+    for(let i = string.length - 1 ; i >= 0 ; i--){
+        text += string[i]
+    }
+    return text;
+}
+
+const isPalindrome = (string) => {
+const reversedString = reverseStr(string);
+console.log(reversedString)
+return string === reversedString
+}
+
+
+console.log(isPalindrome("madam")); // true
+console.log(isPalindrome("hello")); // false
