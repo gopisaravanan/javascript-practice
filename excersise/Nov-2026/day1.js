@@ -32,3 +32,16 @@ return string === reversedString
 
 console.log(isPalindrome("madam")); // true
 console.log(isPalindrome("hello")); // false
+
+// 3.Count Character Occurrences (Frequency Count)
+
+const ip = "javascript";
+
+const charCount = (ip) => {
+    const map = {};
+    for(char of ip){
+        map[char] = (map[char] || 0) + 1
+    }
+    return map;
+}
+console.log(charCount(ip));
