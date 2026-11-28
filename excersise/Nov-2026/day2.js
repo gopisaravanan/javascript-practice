@@ -109,3 +109,31 @@ const twoSum = (arr, target) => {
 }
 
 console.log(twoSum(arr, target))
+
+
+// find max and min in an array
+
+const arr = [2,3,24,5,6,7,12,13]
+
+const findMaxAndMinVal = (arr) => {
+    if(!arr.length) return null;
+
+    let maxVal = arr[0];
+    let minVal = arr[0];
+
+    for(let i = 1; i < arr.length; i++){
+        if(arr[i] > maxVal){
+            maxVal = arr[i]
+        }
+        if(arr[i] < minVal){
+            minVal = arr[i]
+        }
+    }
+
+return {
+    max: maxVal,
+    min: minVal
+};
+}
+
+console.log(findMaxAndMinVal(arr))
