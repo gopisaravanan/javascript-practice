@@ -33,3 +33,21 @@ const createCounter = () => {
 const innerFunc = createCounter();
 console.log(innerFunc())
 console.log(innerFunc())
+
+// 8. Map - polyfill
+const arr = [1,2,3,4]
+
+
+Array.prototype.myMap = function (cb) {
+    result = [];
+    for(let i = 0; i < this.length; i++){
+        result.push(cb(this[i], i, this))
+    }
+    return result;
+}
+
+const test = arr.myMap((val, i, arr) => (
+    val * 2
+))
+
+console.log(test)
