@@ -89,3 +89,23 @@ const bubbleSort = (arr) => {
 }
 
 console.log(bubbleSort(arr))
+
+
+// Two Sum Problem
+
+const arr = [3, 4, 5];
+const target = 7;
+
+const twoSum = (arr, target) => {
+    for(let i = 0; i < arr.length; i++){
+        for(let j = i + 1; j < arr.length; j++ ){
+            if(arr[i] + arr[j] === target){
+                return [arr[i], arr[j]]
+            }
+        }
+    }
+    return null
+
+}
+
+console.log(twoSum(arr, target))
