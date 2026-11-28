@@ -70,3 +70,22 @@ Array.prototype.myFilter = function (cb) {
 const test1 = arr.myFilter((val) => val > 2)
 
 console.log(test1)
+
+// 10. bubble sort
+const arr =[2,8,6,3,5]
+
+const bubbleSort = (arr) => {
+  for(let i = 0; i < arr.length; i++){
+    for(let j = 0; j < arr.length - i - 1; j++){
+        if(arr[j] > arr[j + 1]){
+            let temp = arr[j];
+            arr[j] = arr[j+1]
+            arr[j+1] = temp
+        }
+    }
+  }
+  return arr;
+
+}
+
+console.log(bubbleSort(arr))
