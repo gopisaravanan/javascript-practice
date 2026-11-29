@@ -121,3 +121,95 @@ const firstNonRepeating = (txt) =>{
 
 console.log(firstNonRepeating(txt))
 
+7.//closure
+
+const counter = () => {
+    let count = 0;
+
+    return () => {
+        count ++
+        return count
+    }
+}
+
+const innerFunc = counter();
+console.log(innerFunc())
+console.log(innerFunc())
+console.log(innerFunc())
+
+// 8.map-polyfill
+
+const arr = [1,2,3,4];
+
+Array.prototype.myMap = function (cb){
+    let result = [];
+    for(let i= 0; i < this.length; i++){
+        result.push(cb(this[i], i, this))
+    }
+    return result;
+}
+
+console.log(arr.myMap(val => val * 2))
+
+// 9.filter-polyfill
+
+const arr = [1,2,3,4];
+
+
+Array.prototype.myFilter = function (cb) {
+    let result = [];
+    for(let i = 0; i < this.length; i++){
+        if(cb(this[i], i, this )){
+            result.push(this[i])
+        }
+    }
+    return result;
+}
+
+console.log(arr.myFilter(val => val > 2))
+
+// bubble sort
+const arr =[2,8,6,3,5]
+
+
+const bubbleSort = (arr) => {
+    for(let i = 0; i < arr.length; i++){
+        for(let j = 0; j < arr.length - i - 1; j++){
+            if(arr[j] > arr[j+1]){
+            let temp = arr[j]
+            arr[j] = arr[j+1]
+            arr[j+1]= temp
+            }
+         
+        }
+    }
+    return arr;
+
+}
+
+console.log(bubbleSort(arr))
+
+// find max and min in an array
+
+const arr = [2,3,24,5,6,7,12,13]
+
+
+const findMinAndMax = (arr) => {
+    let min = arr[0]
+    let max = arr[0]
+    for(let i = 1; i < arr.length; i++){
+        if(arr[i] < min){
+            min = arr[i]
+        }
+        if(arr[i] > max){
+            max = arr[i]
+        }
+    }
+    return {
+        min,
+        max
+    }
+
+}
+
+console.log(findMinAndMax(arr))
