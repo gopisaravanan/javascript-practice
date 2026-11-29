@@ -1,9 +1,9 @@
 1.reverse a string
 2.check palindrome 
 3.Count Character Occurrences (Frequency Count)
-4.Flatten an Array
-5.Remove Duplicates
-6.First Non-Repeating Character
+4.Flatten an Array - const array = [1, [2, [3, [4]], 5]];
+5.Remove Duplicates - const arr = [1, 2, 2, 3, 4];
+6.First Non-Repeating Character - const txt = "aabbccdde";
 7.closure
 8.map-polyfill
 9.filter polyfill

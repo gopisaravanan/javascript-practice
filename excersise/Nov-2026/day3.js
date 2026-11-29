@@ -50,3 +50,74 @@ const countCharacter = (str) => {
 }
 
 console.log(countCharacter(str))
+
+// 4.Flatten an Array
+
+const array = [1, [2, [3, [4]], 5]];
+
+const flattenArray = (array) => {
+ const result = [];
+ for(let item of array) {
+    if(Array.isArray(item)){
+        result.push(...flattenArray(item))
+    }else{
+        result.push(item)
+    }
+ }
+ return result;
+
+}
+
+console.log(flattenArray(array))
+
+// 5.Remove Duplicates - 
+
+const arr = [1, 2, 2, 3, 4];
+
+const removeDuplicates = (arr) => {
+    const result = [];
+    for(let item of arr){
+        if(!result.includes(item)){
+          result.push(item)
+        }
+
+    } 
+    return result;
+
+}
+
+console.log(removeDuplicates(arr))
+
+// set approch
+const removeDuplicates = (arr) => {
+  return [...new Set(arr)]
+
+}
+
+console.log(removeDuplicates(arr))
+
+// 6.First Non-Repeating Character - 
+
+const txt = "aabbccdde";
+
+const firstNonRepeating = (txt) =>{
+    let map = {};
+
+    for(let char of txt){
+        map[char] = (map[char] || 0) + 1
+    }
+
+    for(let char of txt) {
+        if(map[char] === 1){
+            return char
+        }
+    }
+
+    return null;
+
+   
+
+}
+
+console.log(firstNonRepeating(txt))
+
