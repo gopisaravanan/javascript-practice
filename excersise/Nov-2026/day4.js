@@ -16,3 +16,21 @@ const nonRepeatingChar = (text) => {
 };
 
 console.log(nonRepeatingChar(text));
+
+// flatten array
+
+const arr = [1, [2, [3, [4]], 5]];
+
+const falttenArray = (arr) => {
+  let result = [];
+  for (let item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...falttenArray(item));
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+};
+
+console.log(falttenArray(arr));
