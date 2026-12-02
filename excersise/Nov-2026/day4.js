@@ -69,3 +69,22 @@ const counter = () => {
 const innerFunc = counter();
 console.log(innerFunc());
 console.log(innerFunc());
+
+// bubble sort
+
+const arr = [6, 1, 4, 2, 7, 3, 5];
+
+const bubbleSort = (arr) => {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        let temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+  return arr;
+};
+
+console.log(bubbleSort(arr));
