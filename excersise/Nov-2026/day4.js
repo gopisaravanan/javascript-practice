@@ -56,3 +56,16 @@ const removeDuplicates = (arr) => {
 };
 
 console.log(removeDuplicates(arr));
+
+const counter = () => {
+  let count = 0;
+
+  return () => {
+    count++;
+    return count;
+  };
+};
+
+const innerFunc = counter();
+console.log(innerFunc());
+console.log(innerFunc());
