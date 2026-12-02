@@ -104,3 +104,21 @@ Array.prototype.myFilter = function (cb) {
 };
 
 console.log(arr.myFilter((val) => val > 4));
+
+// Promise
+const myPromise = new Promise((resolve, reject) => {
+  let result = false;
+  if (result) {
+    resolve('success');
+  } else {
+    reject('failed');
+  }
+});
+
+myPromise
+  .then((res) => {
+    console.log(res);
+  })
+  .catch((err) => {
+    console.log(err);
+  });
