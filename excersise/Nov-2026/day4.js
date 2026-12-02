@@ -88,3 +88,19 @@ const bubbleSort = (arr) => {
 };
 
 console.log(bubbleSort(arr));
+
+// filter polyfill
+
+const arr = [1, 2, 3, 4, 5];
+
+Array.prototype.myFilter = function (cb) {
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (cb(this[i], i, this)) {
+      result.push(this[i]);
+    }
+  }
+  return result;
+};
+
+console.log(arr.myFilter((val) => val > 4));
