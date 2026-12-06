@@ -68,3 +68,56 @@ const characterOccur = (str) => {
 };
 
 console.log(characterOccur(str));
+
+// flatten array
+
+const arr = [1, [2, [3, [4]], 5]];
+
+const flattenArray = (arr) => {
+  const result = [];
+  for (item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...flattenArray(item));
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+};
+
+console.log(flattenArray(arr));
+
+// removeDuplicates
+const arr = [1, 2, 2, 3, 4];
+
+const removeDuplicates = (arr) => {
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (!result.includes(arr[i])) {
+      result.push(arr[i]);
+    }
+  }
+  return result;
+};
+
+console.log(removeDuplicates(arr));
+
+// first non repeating character
+
+const txt = 'aabbcdde';
+
+const firstNonRepeat = (txt) => {
+  const map = {};
+
+  for (char of txt) {
+    map[char] = (map[char] || 0) + 1;
+  }
+  for (char of txt) {
+    if (map[char] === 1) {
+      return char;
+    }
+  }
+};
+
+console.log(firstNonRepeat(txt));
