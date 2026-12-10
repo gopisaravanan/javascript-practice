@@ -41,3 +41,22 @@ const bubbleSort = (arr) => {
 };
 
 console.log(bubbleSort(arr));
+
+// two sum
+
+const arr = [2, 4, 1, 6, 3];
+const target = 10;
+
+const twoSum = (arr) => {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length; j++) {
+      if (arr[i] + arr[j] === target) {
+        return [i, j];
+      }
+    }
+  }
+
+  return null;
+};
+
+console.log(twoSum(arr));
